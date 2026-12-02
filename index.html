@@ -233,7 +233,7 @@ section{position:relative}
 .carrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;border:0}
 .carrow svg{width:18px;height:18px}
 .carrow:disabled{opacity:.35;cursor:default}
-@media (max-width:600px){.cslide{height:min(112vw,560px)}}
+@media (max-width:600px){.cslide{height:min(112vw,560px)}.cslide.ba{height:auto;width:88vw}.crail{align-items:center}}
 .cslide.ba{background:#0f0b09}.cslide.ba img{object-fit:contain}
 
 /* ACOMPANHAMENTO */
@@ -421,6 +421,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 .qa-a a{color:var(--ink);border-bottom:1px solid var(--gold)}
 @media (max-width:920px){.faq-in{grid-template-columns:1fr}.faq-head{position:static}}
 
+
+/* AONDE TUDO COMEÇA — galeria da clínica */
+.gal-head{text-align:center;display:grid;gap:18px;justify-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.galeria h2{font-size:clamp(44px,6.4vw,96px)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,21vw,310px);gap:clamp(10px,1.4vw,18px)}
+.gcell{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow);background:var(--bg3)}
+.gcell img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:transform 1.4s var(--ease)}
+.gcell:hover img{transform:scale(1.05)}
+.gcell.f{grid-column:span 2;grid-row:span 2}
+.gcell.w{grid-column:span 2}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(170px,46vw,260px)}.gcell{border-radius:18px}}
+
 /* responsivo */
 @media (max-width:1080px){
   .forwho{grid-template-columns:repeat(2,minmax(0,1fr))}.forwho .glass:last-child{grid-column:1/-1}
@@ -489,7 +501,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
   </div>
 </header>
 <nav class="sheet glass" id="sheet" aria-label="Menu">
-  <a href="#mentoria">A Mentoria</a><a href="#dra-andrea">Dra. Andrea</a><a href="#experiencia">Experiência</a><a href="#conteudo">Conteúdo</a><a href="#investimento">Investimento</a><a href="#duvidas">Dúvidas</a>
+  <a href="#mentoria">A Mentoria</a><a href="#dra-andrea">Dra. Andrea</a><a href="#experiencia">Experiência</a><a href="#conteudo">Conteúdo</a><a href="#investimento">Investimento</a><a href="#clinica-ct">A Clínica</a><a href="#duvidas">Dúvidas</a>
   <a href="https://wa.me/5544999124497" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </nav>
 
@@ -682,6 +694,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
       <a class="btn btn-deepglass glass" href="https://wa.me/5544999124497?text=Ol%C3%A1%2C%20Dra.%20Andrea!%20Quero%20garantir%20minha%20vaga%20na%20V%C3%89RTIA." target="_blank" rel="noopener">Quero garantir minha vaga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-glass glass" href="https://wa.me/5544999124497" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar com a Dra. Andrea</a>
     </div>
+  </div>
+</section>
+
+<!-- AONDE TUDO COMEÇA -->
+<section class="band galeria" id="clinica-ct">
+  <div class="wrap">
+    <div class="gal-head">
+      <div class="eyebrow c rv">CT Clinic · Colorado – PR</div>
+      <h2 class="rv d1">Aonde tudo <em>começa.</em></h2>
+    </div>
+    <div class="gal"><figure class="gcell f rv"><img src="img/ct-fachada.jpg" alt="Fachada da CT Clinic, Centro de Especialidades" loading="lazy" style="object-position:50% 32%"></figure><figure class="gcell  rv"><img src="img/ct-recepcao.jpg" alt="Recepção da CT Clinic" loading="lazy" style="object-position:50% 45%"></figure><figure class="gcell  rv"><img src="img/ct-consultorio.jpg" alt="Consultório da Dra. Andrea Tadeu" loading="lazy" style="object-position:50% 60%"></figure><figure class="gcell  rv"><img src="img/ct-sala-dra.jpg" alt="Sala da Dra. Andrea Tadeu" loading="lazy" style="object-position:55% 50%"></figure><figure class="gcell  rv"><img src="img/ct-espera.jpg" alt="Sala de espera da CT Clinic" loading="lazy" style="object-position:50% 55%"></figure><figure class="gcell  rv"><img src="img/ct-lounge.jpg" alt="Lounge da clínica" loading="lazy" style="object-position:50% 60%"></figure><figure class="gcell  rv"><img src="img/ct-placa.jpg" alt="Placa da Dra. Andrea na CT Clinic" loading="lazy" style="object-position:40% 50%"></figure><figure class="gcell w rv"><img src="img/ct-detalhe.jpg" alt="Detalhe da entrada da CT Clinic" loading="lazy" style="object-position:50% 62%"></figure></div>
   </div>
 </section>
 
