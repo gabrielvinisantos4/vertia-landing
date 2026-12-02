@@ -221,7 +221,7 @@ section{position:relative}
   margin-top:clamp(36px,5vw,60px);padding:10px max(5vw,20px) 30px;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}
 .crail::-webkit-scrollbar{display:none}
 .crail:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.cslide{flex:0 0 auto;width:clamp(250px,30vw,400px);aspect-ratio:3/4.3;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);scroll-snap-align:start;min-width:0}
+.cslide{flex:0 0 auto;height:clamp(360px,43vw,573px);aspect-ratio:var(--ar,3/4.3);width:auto;max-width:88vw;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);scroll-snap-align:start;min-width:0}
 .cslide img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:transform 1.2s var(--ease)}
 .cslide:hover img{transform:scale(1.04)}
 .cslide figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:13px 16px;border-radius:16px;font:500 10.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
@@ -233,7 +233,8 @@ section{position:relative}
 .carrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;border:0}
 .carrow svg{width:18px;height:18px}
 .carrow:disabled{opacity:.35;cursor:default}
-@media (max-width:600px){.cslide{width:78vw}}
+@media (max-width:600px){.cslide{height:min(112vw,560px)}}
+.cslide.ba{background:#0f0b09}.cslide.ba img{object-fit:contain}
 
 /* ACOMPANHAMENTO */
 .acomp{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
@@ -601,7 +602,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
   <div class="wrap clinic-head">
     <div class="clinic-title"><div class="eyebrow c">Dia 02 · Acompanhamento prático</div><h2>Da teoria <em>à prática.</em></h2></div>
   </div>
-  <div class="crail" id="crail" tabindex="0" aria-label="Fotos da imersão clínica"><figure class="cslide"><img src="img/clinica-1.jpg" alt="Dra. Andrea em atendimento clínico" loading="lazy"><figcaption class="glass">Execução clínica</figcaption></figure><figure class="cslide"><img src="img/clinica-2.jpg" alt="Dra. Andrea executando facetas com auxiliar" loading="lazy"><figcaption class="glass">Construção das facetas</figcaption></figure><figure class="cslide"><img src="img/sorriso-2.jpg" alt="Sorriso com facetas em resina composta" loading="lazy"><figcaption class="glass">Refinamento estético</figcaption></figure><figure class="cslide"><img src="img/clinica-3.jpg" alt="Dra. Andrea fotografando o resultado" loading="lazy"><figcaption class="glass">Fotografia e análise</figcaption></figure><figure class="cslide"><img src="img/sorriso-1.jpg" alt="Detalhe de facetas em resina composta" loading="lazy"><figcaption class="glass">Naturalidade</figcaption></figure></div>
+  <div class="crail" id="crail" tabindex="0" aria-label="Fotos da imersão clínica e resultados"><figure class="cslide " style="--ar:3/4.3"><img src="img/clinica-1.jpg" alt="Dra. Andrea em atendimento clínico" loading="lazy"><figcaption class="glass">Execução clínica</figcaption></figure><figure class="cslide ba" style="--ar:1/1"><img src="img/resultado-1.jpg" alt="Antes e depois de facetas em resina composta em paciente masculino" loading="lazy"><figcaption class="glass">Antes e depois</figcaption></figure><figure class="cslide ba" style="--ar:4/5"><img src="img/resultado-2.jpg" alt="Antes e depois de facetas em resina composta" loading="lazy"><figcaption class="glass">Antes e depois</figcaption></figure><figure class="cslide " style="--ar:3/4.3"><img src="img/resultado-3.jpg" alt="Sorriso com facetas em resina composta assinado pela Dra. Andrea Tadeu" loading="lazy"><figcaption class="glass">Refinamento estético</figcaption></figure><figure class="cslide " style="--ar:3/4.3"><img src="img/resultado-4.jpg" alt="Detalhe de facetas em resina composta" loading="lazy"><figcaption class="glass">Naturalidade</figcaption></figure></div>
   <div class="wrap cctrl">
     <div class="counter"><span id="cnum">01</span><i id="cbar"></i><span>05</span></div>
     <div class="carrows">
