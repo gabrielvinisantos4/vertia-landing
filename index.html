@@ -224,7 +224,7 @@ section{position:relative}
 .cslide{flex:0 0 auto;height:clamp(360px,43vw,573px);aspect-ratio:var(--ar,3/4.3);width:auto;max-width:88vw;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);scroll-snap-align:start;min-width:0}
 .cslide img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:transform 1.2s var(--ease)}
 .cslide:hover img{transform:scale(1.04)}
-.cslide figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:13px 16px;border-radius:16px;font:500 10.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.cslide figcaption,.gslide figcaption{position:absolute;left:12px;top:12px;right:auto;bottom:auto;padding:8px 13px;border-radius:999px;font:500 9px/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);max-width:calc(100% - 24px);white-space:nowrap}
 .cctrl{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:6px}
 .counter{font:500 12px/1 var(--sans);letter-spacing:.3em;color:var(--mute);display:flex;align-items:center;gap:14px}
 .counter i{display:block;width:90px;height:1px;background:var(--line);position:relative;overflow:hidden}
@@ -434,7 +434,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
   opacity:.45;transform:scale(.92);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .gslide.on{opacity:1;transform:none}
 .gslide img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter)}
-.gslide figcaption{position:absolute;left:14px;bottom:14px;padding:12px 18px;border-radius:16px;font:500 10.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
 .gal-arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;border:0;z-index:2}
 .gal-arrow svg{width:20px;height:20px}
 .gal-arrow.prev{left:calc(50% - min(260px,41vw) - 28px)}
@@ -804,7 +803,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 </footer>
 
 <div class="imersao mini glass" id="imFloat" aria-hidden="true"><div class="im-track"><span class="im-set"><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i></span><span class="im-set"><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i><b>IMERSÃO</b><i>•</i></span></div></div>
-<a class="wa-float glass" href="https://wa.me/5544999124497" target="_blank" rel="noopener" aria-label="Falar com a Dra. Andrea no WhatsApp"><svg><use href="#wa"/></svg><span class="tip glass">Falar com a Dra. Andrea</span></a>
+<a class="wa-float glass" draggable="false" href="https://wa.me/5544999124497" target="_blank" rel="noopener" aria-label="Falar com a Dra. Andrea no WhatsApp"><svg><use href="#wa"/></svg><span class="tip glass">Falar com a Dra. Andrea</span></a>
 
 <script>
 {
@@ -895,21 +894,20 @@ const wa=document.querySelector('.wa-float');
 const M=12; let sx=0,sy=0,ox=0,oy=0,moved=false,down=false;
 const size=()=>wa.getBoundingClientRect();
 const place=(x,y)=>{const r=size();x=Math.min(innerWidth-r.width-M,Math.max(M,x));y=Math.min(innerHeight-r.height-M,Math.max(M+70,y));wa.style.left=x+'px';wa.style.top=y+'px';return {x,y}};
-const snap=()=>{const r=size();const left=r.left+r.width/2<innerWidth/2;const x=left?M:innerWidth-r.width-M;
-  wa.classList.add('snap');const p=place(x,r.top);wa.classList.toggle('on-left',left);
-  try{localStorage.setItem('vertia-wa',JSON.stringify({left,yr:p.y/innerHeight}))}catch(e){}
-  setTimeout(()=>wa.classList.remove('snap'),600)};
-try{const p=JSON.parse(localStorage.getItem('vertia-wa')||'null');if(p){wa.classList.add('free');const r=size();place(p.left?M:innerWidth-r.width-M,p.yr*innerHeight);wa.classList.toggle('on-left',p.left)}}catch(e){}
-wa.addEventListener('pointerdown',e=>{down=true;moved=false;const r=size();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;wa.setPointerCapture(e.pointerId)});
-wa.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+const snap=()=>{const r=size();const p=place(r.left,r.top);wa.classList.toggle('on-left',r.left+r.width/2<innerWidth/2);
+  try{localStorage.setItem('vertia-wa',JSON.stringify({xr:p.x/innerWidth,yr:p.y/innerHeight}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem('vertia-wa')||'null');if(p&&p.xr!=null){wa.classList.add('free');place(p.xr*innerWidth,p.yr*innerHeight)}}catch(e){}
+wa.addEventListener('dragstart',e=>e.preventDefault());
+wa.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();down=true;moved=false;const r=size();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;try{wa.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
   if(!moved&&Math.hypot(dx,dy)<7)return;
   if(!moved){moved=true;wa.classList.add('free','dragging');}
   place(ox+dx,oy+dy)});
 const end=()=>{if(!down)return;down=false;if(moved){wa.classList.remove('dragging');snap()}};
-wa.addEventListener('pointerup',end);wa.addEventListener('pointercancel',end);
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
 // se arrastou, não abre o WhatsApp
 wa.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
-addEventListener('resize',()=>{if(wa.classList.contains('free')){const r=size();place(wa.classList.contains('on-left')?M:innerWidth-r.width-M,r.top)}});
+addEventListener('resize',()=>{if(wa.classList.contains('free')){const r=size();place(r.left,r.top)}});
 }
 
 // faixas IMERSÃO: loop linear perfeito; acelera levemente ao rolar para baixo; desacelera no hover (mouse)
