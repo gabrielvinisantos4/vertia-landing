@@ -425,13 +425,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 /* AONDE TUDO COMEÇA — galeria da clínica */
 .gal-head{text-align:center;display:grid;gap:18px;justify-items:center;margin-bottom:clamp(36px,5vw,64px)}
 .galeria h2{font-size:clamp(44px,6.4vw,96px)}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,21vw,310px);gap:clamp(10px,1.4vw,18px)}
-.gcell{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow);background:var(--bg3)}
-.gcell img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:transform 1.4s var(--ease)}
-.gcell:hover img{transform:scale(1.05)}
-.gcell.f{grid-column:span 2;grid-row:span 2}
-.gcell.w{grid-column:span 2}
-@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(170px,46vw,260px)}.gcell{border-radius:18px}}
+.gal-wrap{position:relative}
+.gal-rail{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:10px calc(50% - min(260px,41vw)) 26px}
+.gal-rail::-webkit-scrollbar{display:none}
+.gal-rail:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:24px}
+.gslide{flex:0 0 min(520px,82vw);aspect-ratio:4/5.2;position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);scroll-snap-align:center;
+  opacity:.45;transform:scale(.92);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.gslide.on{opacity:1;transform:none}
+.gslide img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter)}
+.gslide figcaption{position:absolute;left:14px;bottom:14px;padding:12px 18px;border-radius:16px;font:500 10.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.gal-arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;border:0;z-index:2}
+.gal-arrow svg{width:20px;height:20px}
+.gal-arrow.prev{left:calc(50% - min(260px,41vw) - 28px)}
+.gal-arrow.next{right:calc(50% - min(260px,41vw) - 28px)}
+.gal-arrow:disabled{opacity:.3;cursor:default}
+.gal-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.gal-dots i{width:6px;height:6px;border-radius:999px;background:var(--line);transition:width .5s var(--ease),background-color .5s var(--ease)}
+.gal-dots i.on{width:26px;background:var(--gold)}
+@media (max-width:600px){.gal-arrow{width:46px;height:46px}.gal-arrow.prev{left:4px}.gal-arrow.next{right:4px}}
 
 /* responsivo */
 @media (max-width:1080px){
@@ -704,7 +716,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
       <div class="eyebrow c rv">CT Clinic · Colorado – PR</div>
       <h2 class="rv d1">Aonde tudo <em>começa.</em></h2>
     </div>
-    <div class="gal"><figure class="gcell f rv"><img src="img/ct-fachada.jpg" alt="Fachada da CT Clinic, Centro de Especialidades" loading="lazy" style="object-position:50% 32%"></figure><figure class="gcell  rv"><img src="img/ct-recepcao.jpg" alt="Recepção da CT Clinic" loading="lazy" style="object-position:50% 45%"></figure><figure class="gcell  rv"><img src="img/ct-consultorio.jpg" alt="Consultório da Dra. Andrea Tadeu" loading="lazy" style="object-position:50% 60%"></figure><figure class="gcell  rv"><img src="img/ct-sala-dra.jpg" alt="Sala da Dra. Andrea Tadeu" loading="lazy" style="object-position:55% 50%"></figure><figure class="gcell  rv"><img src="img/ct-espera.jpg" alt="Sala de espera da CT Clinic" loading="lazy" style="object-position:50% 55%"></figure><figure class="gcell  rv"><img src="img/ct-lounge.jpg" alt="Lounge da clínica" loading="lazy" style="object-position:50% 60%"></figure><figure class="gcell  rv"><img src="img/ct-placa.jpg" alt="Placa da Dra. Andrea na CT Clinic" loading="lazy" style="object-position:40% 50%"></figure><figure class="gcell w rv"><img src="img/ct-detalhe.jpg" alt="Detalhe da entrada da CT Clinic" loading="lazy" style="object-position:50% 62%"></figure></div>
+    <div class="gal-wrap rv">
+      <div class="gal-rail" id="galRail" tabindex="0" aria-label="Fotos da CT Clinic"><figure class="gslide"><img src="img/ct-fachada.jpg" alt="Fachada da CT Clinic, Centro de Especialidades" loading="lazy" style="object-position:50% 30%"><figcaption class="glass">Fachada</figcaption></figure><figure class="gslide"><img src="img/ct-recepcao.jpg" alt="Recepção da CT Clinic" loading="lazy" style="object-position:50% 45%"><figcaption class="glass">Recepção</figcaption></figure><figure class="gslide"><img src="img/ct-espera.jpg" alt="Sala de espera da CT Clinic" loading="lazy" style="object-position:50% 55%"><figcaption class="glass">Sala de espera</figcaption></figure><figure class="gslide"><img src="img/ct-sala-dra.jpg" alt="Sala da Dra. Andrea Tadeu" loading="lazy" style="object-position:55% 50%"><figcaption class="glass">Sala da Dra. Andrea</figcaption></figure><figure class="gslide"><img src="img/ct-consultorio.jpg" alt="Consultório da Dra. Andrea Tadeu" loading="lazy" style="object-position:50% 60%"><figcaption class="glass">Consultório</figcaption></figure><figure class="gslide"><img src="img/ct-lounge.jpg" alt="Lounge da clínica" loading="lazy" style="object-position:50% 60%"><figcaption class="glass">Lounge</figcaption></figure><figure class="gslide"><img src="img/ct-placa.jpg" alt="Placa da Dra. Andrea na CT Clinic" loading="lazy" style="object-position:40% 50%"><figcaption class="glass">Dra. Andrea · CT Clinic</figcaption></figure><figure class="gslide"><img src="img/ct-detalhe.jpg" alt="Detalhe da entrada da CT Clinic" loading="lazy" style="object-position:50% 60%"><figcaption class="glass">Detalhes</figcaption></figure></div>
+      <button class="gal-arrow prev glass" id="gPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="gal-arrow next glass" id="gNext" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="gal-dots" id="gDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -938,6 +955,19 @@ upd();
 
 // dúvidas: abre suave e mantém uma aberta por vez
 {const qs=[...document.querySelectorAll('.qa')];qs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)qs.forEach(o=>{if(o!==d)o.open=false})}))}
+
+// galeria da clínica: uma foto por vez, com setas
+{
+const rail=document.getElementById('galRail'),sl=[...rail.children],prev=document.getElementById('gPrev'),next=document.getElementById('gNext'),dots=document.getElementById('gDots');
+dots.innerHTML=sl.map(()=>'<i></i>').join('');const ds=[...dots.children];
+const cur=()=>{const c=rail.scrollLeft+rail.clientWidth/2;let b=0,d=1e9;sl.forEach((x,i)=>{const m=x.offsetLeft+x.offsetWidth/2;const k=Math.abs(m-c);if(k<d){d=k;b=i}});return b};
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));const x=sl[i];rail.scrollTo({left:x.offsetLeft-(rail.clientWidth-x.offsetWidth)/2,behavior:'smooth'})};
+const upd=()=>{const i=cur();sl.forEach((x,k)=>x.classList.toggle('on',k===i));ds.forEach((x,k)=>x.classList.toggle('on',k===i));prev.disabled=i===0;next.disabled=i===sl.length-1};
+rail.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+prev.addEventListener('click',()=>go(cur()-1));next.addEventListener('click',()=>go(cur()+1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+upd();
+}
 </script>
 </body>
 </html>
