@@ -199,7 +199,7 @@ section{position:relative}
 /* EXPERIÊNCIA */
 .days{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:70px}
 .day{border-radius:30px;padding:clamp(28px,4vw,52px);display:grid;gap:26px;align-content:start}
-.day-head{display:flex;align-items:flex-end;gap:22px}
+.day-head{display:flex;align-items:flex-end;gap:clamp(28px,4vw,40px)}
 .day-num{font:500 clamp(90px,11vw,150px)/.78 var(--serif);color:var(--ink)}
 .day-num sup{font:500 11px/1 var(--sans);letter-spacing:.4em;color:var(--gold);display:block;margin-bottom:16px;vertical-align:baseline}
 .day h3{font-size:clamp(28px,3vw,40px);letter-spacing:.06em}
@@ -804,7 +804,7 @@ const root=document.documentElement;
 
 // módulos (do material da mentoria)
 const M1=['Planejamento estético','Anatomia dental aplicada às facetas','Seleção de resinas e percepção de cor','Estratificação da resina composta','Acabamento, textura e polimento','Acabamento, textura e polimento','Discussão de casos clínicos','Protocolo fotográfico e edição de fotos pelos meus apps preferidos'];
-const M2=['Planejamento do caso','Preparação e organização clínica','Construção das facetas','Refinamento estético','Acabamento e polimento','Análise do resultado'];
+const M2=['Planejamento do caso','Protocolo fotográfico inicial','Preparação e organização clínica','Preparos','Construção das facetas','Acabamento e polimento','Protocolo fotográfico final'];
 const mod=(t,i)=>`<div class="mod glass"><b>${String(i+1).padStart(2,'0')}</b><span><em>MÓDULO ${String(i+1).padStart(2,'0')}</em>${t}</span></div>`;
 $('#mods1').innerHTML=M1.map(mod).join('');
 $('#mods2').innerHTML=M2.map(mod).join('');
