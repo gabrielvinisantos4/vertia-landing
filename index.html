@@ -803,8 +803,8 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const root=document.documentElement;
 
 // módulos (do material da mentoria)
-const M1=['Planejamento estético','Anatomia dental aplicada às facetas','Seleção de resinas e percepção de cor','Estratificação da resina composta','Escultura e construção anatômica','Acabamento, textura e polimento','Discussão de casos clínicos','Protocolo fotográfico e edição de fotos pelos meus apps preferidos'];
-const M2=['Planejamento do caso','Preparação e organização clínica','Construção das facetas','Refinamento estético','Acabamento, textura e polimento','Análise do resultado'];
+const M1=['Planejamento estético','Anatomia dental aplicada às facetas','Seleção de resinas e percepção de cor','Estratificação da resina composta','Acabamento, textura e polimento','Acabamento, textura e polimento','Discussão de casos clínicos','Protocolo fotográfico e edição de fotos pelos meus apps preferidos'];
+const M2=['Planejamento do caso','Preparação e organização clínica','Construção das facetas','Refinamento estético','Acabamento e polimento','Análise do resultado'];
 const mod=(t,i)=>`<div class="mod glass"><b>${String(i+1).padStart(2,'0')}</b><span><em>MÓDULO ${String(i+1).padStart(2,'0')}</em>${t}</span></div>`;
 $('#mods1').innerHTML=M1.map(mod).join('');
 $('#mods2').innerHTML=M2.map(mod).join('');
