@@ -449,6 +449,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 .dev b{font-weight:500;color:var(--ink2)}
 .dev a{color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
 
+.proposta{padding:clamp(70px,10vw,150px) 0}
+.proposta-txt{max-width:30ch;margin:0 auto;text-align:center;font:500 clamp(28px,3.6vw,52px)/1.22 var(--serif);color:var(--ink);text-wrap:balance}
+.proposta-txt em{font-style:italic;color:var(--ink2)}
+
 /* responsivo */
 @media (max-width:1080px){
   .forwho{grid-template-columns:repeat(2,minmax(0,1fr))}.forwho .glass:last-child{grid-column:1/-1}
@@ -564,28 +568,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 </section>
 
 <!-- A VÉRTIA — palavras pelo scroll -->
-<section class="stage" id="mentoria">
-  <div class="stage-in">
-    <svg class="thread" style="inset:0;width:100%;height:100%" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-      <path data-draw="concept" d="M-20 700 C 300 640, 500 420, 700 430 S 1050 160, 1220 90"/>
-    </svg>
-    <div class="concept">
-      <div>
-        <div class="eyebrow">A proposta</div>
-        <h2>Conhecimento que se transforma em <em>resultado.</em></h2>
-        <p>A VÉRTIA é uma mentoria VIP para dentistas que querem dominar as facetas em resina composta com método: evolução clínica e crescimento profissional em um só lugar.</p>
-        <div class="concept-list">
-          <div class="glass">Técnica validada na prática clínica</div><div class="glass">Foco em naturalidade e estética real</div>
-          <div class="glass">Mais segurança e previsibilidade</div><div class="glass">Resultados que agregam valor ao seu trabalho</div>
-        </div>
-      </div>
-      <div class="words" id="words">
-        <div class="word"><small>01</small>TÉCNICA</div>
-        <div class="word"><small>02</small>NATURALIDADE</div>
-        <div class="word"><small>03</small>SEGURANÇA</div>
-        <div class="word"><small>04</small>RESULTADO</div>
-      </div>
-    </div>
+<section class="band proposta" id="mentoria">
+  <div class="wrap">
+    <p class="proposta-txt rv">Domine a resina composta: acompanhe de perto um caso completo e o passo a passo da técnica de <em>10 Lentes em Resina</em>, desde o diagnóstico, planejamento, seleção de cor, acabamento, polimento e protocolo fotográfico.</p>
   </div>
 </section>
 
@@ -855,7 +840,6 @@ const ease=t=>1-Math.pow(1-t,3);
 const nav=$('#nav');
 const draws=$$('[data-draw]').map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return {p,L,box:p.closest('section')}});
 const pars=$$('[data-par]').map(el=>({el,img:$('img',el),k:+el.dataset.par}));
-const words=$$('.word'), stage=$('#mentoria');
 const heroImg=$('#heroImg'), badge=$('#badge');
 // progresso de uma seção: 0 quando o topo entra, 1 quando o fim sai
 const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(r.height+innerHeight))};
@@ -875,14 +859,6 @@ function frame(){
   draws.forEach(d=>{const t=ease(clamp(prog(d.box)*1.6));d.p.style.strokeDashoffset=d.L*(1-t)});
   // parallax das fotos
   if(!small()) pars.forEach(o=>{const t=prog(o.el)-.5;o.img.style.transform=`translateY(${t*o.k*-400}px) scale(1.12)`});
-  // palavras
-  const sp=stick(stage);
-  words.forEach((w,i)=>{
-    const t=ease(clamp((sp-.08-i*.18)/.2));
-    w.style.opacity=lerp(.08,1,t);
-    w.style.transform=`translateX(${(1-t)*40}px)`;
-    w.style.filter=`blur(${(1-t)*6}px)`;
-  });
 }
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 // luz do vidro: segue o ponteiro no desktop e desliza com o scroll no celular
@@ -890,7 +866,7 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.style.
 addEventListener('scroll',()=>{if(matchMedia('(pointer:coarse)').matches){const t=(Math.sin(scrollY/420)+1)/2;root.style.setProperty('--lx',(15+t*70).toFixed(1)+'%');root.style.setProperty('--la',(190+t*50).toFixed(0)+'deg')}},{passive:true});
 addEventListener('scroll',req,{passive:true});
 addEventListener('resize',req);
-if(reduce){words.forEach(w=>w.style.opacity=1)}
+
 frame();
 }
 
