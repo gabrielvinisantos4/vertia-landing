@@ -211,6 +211,13 @@ section{position:relative}
 .mod b{font:500 34px/1 var(--serif);color:var(--gold)}
 .mod span{font:500 12px/1.45 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .mod em{display:block;font:500 9.5px/1 var(--sans);letter-spacing:.3em;color:var(--mute);font-style:normal;margin-bottom:6px}
+.bonus{position:relative;margin-top:8px;padding:22px 22px 20px;border-radius:20px;border:1px solid var(--line)}
+.bonus-tag{display:flex;align-items:center;gap:14px;font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.bonus-tag::after{content:"";flex:1;height:1px;background:var(--line)}
+.bonus ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bonus li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:baseline;font:500 12px/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bonus li::before{content:"✦";color:var(--gold);font-size:11px}
+.bonus li strong{color:var(--ink);font-weight:600}
 .day .note{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;color:var(--ink2);border-top:1px solid var(--line);padding-top:22px}
 
 /* CLÍNICA — carrossel horizontal com rolagem livre */
@@ -601,6 +608,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
       <article class="day glass rv">
         <div class="day-head"><div class="day-num"><sup>DIA</sup>01</div><h3>IMERSÃO<br>TEÓRICA<span>Fundamentos e método</span></h3></div>
         <div class="mods" id="mods1"></div>
+        <div class="bonus glass rv">
+          <div class="bonus-tag">Bônus exclusivo</div>
+          <ul>
+            <li><span>Faceta em <strong>dente escurecido</strong></span></li>
+            <li><span>Faceta sobre <strong>porcelanas</strong></span></li>
+            <li><span>Faceta sobre <strong>núcleo metálico</strong></span></li>
+          </ul>
+        </div>
       </article>
       <article class="day glass rv d2">
         <div class="day-head"><div class="day-num"><sup>DIA</sup>02</div><h3>IMERSÃO<br>CLÍNICA<span>Da teoria à prática, com acompanhamento</span></h3></div>
